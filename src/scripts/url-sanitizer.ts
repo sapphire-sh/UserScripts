@@ -14,6 +14,8 @@ interface Query {
 	[key: string]: string;
 }
 
+const MELONBOOKS_PRODUCT_URL = 'https://www.melonbooks.co.jp/detail/detail.php';
+
 const parseQuery = (text: string): Query => Object.fromEntries(new URLSearchParams(text));
 
 const stringifyQuery = (query: Query): string => new URLSearchParams(query).toString();
@@ -46,7 +48,8 @@ const getSanitizedURL = (key: WebsiteKeys, match: RegExpMatchArray): string => {
 		const [, screenName, tweetID] = match;
 		return `https://twitter.com/${screenName}/status/${tweetID}`;
 	}
-	const [, baseURL] = match;
+	const [, matchedURL] = match;
+	const baseURL = key === WebsiteKeys.MELONBOOKS ? MELONBOOKS_PRODUCT_URL : matchedURL;
 	const query = processQuery(key, match[2]);
 	return `${baseURL}${query}`;
 };
@@ -56,7 +59,7 @@ const regularExpressions: RegularExpressions = {
 	[WebsiteKeys.PIXIV]: /^(https:\/\/www.pixiv.net\/member_illust.php)\?(.+)#?/,
 	[WebsiteKeys.PIXIV_FANBOX]: /^(https:\/\/.+.fanbox.cc\/posts\/\d+)\?(.+)/,
 	[WebsiteKeys.TORANOANA]: /^(https?:\/\/www.toranoana.jp\/mailorder\/article\/.+)\?(.+)#?/,
-	[WebsiteKeys.MELONBOOKS]: /^(https:\/\/www.melonbooks.co.jp\/detail\/detail.php)\?(.+)#?/,
+	[WebsiteKeys.MELONBOOKS]: /^(https:\/\/www.melonbooks.co.jp\/(?:detail|products)\/detail.php)\?(.+)#?/,
 };
 
 const main = () => {
