@@ -71,7 +71,7 @@ const main = () => {
 			continue;
 		}
 		const url = getSanitizedURL(key, match);
-		window.history.pushState(window.location.href, '', url);
+		window.history.replaceState(window.history.state, '', url);
 	}
 };
 
